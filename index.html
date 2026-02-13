@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Shrishti!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6e6; /* Solid pink background */
+            color: #d63384;
+            text-align: center;
+            padding: 50px;
+            overflow-x: hidden;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff1493;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .hearts {
+            font-size: 2em;
+            animation: bounce 3s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        .teddies {
+            font-size: 3em;
+            animation: fadeIn 4s ease-in-out infinite alternate;
+            margin: 20px 0;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        .question {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        .buttons {
+            margin: 20px 0;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #yesBtn {
+            background-color: #ff1493;
+            color: white;
+        }
+        #noBtn {
+            background-color: #ccc;
+            color: #333;
+            position: relative;
+        }
+        #noBtn:hover {
+            animation: none;
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: slideIn 2s ease-out;
+            display: none;
+        }
+        .additional-message {
+            font-size: 1.2em;
+            margin: 10px 0;
+            animation: slideIn 2s ease-out;
+            display: none;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Valentine's Day, Shrishti! ❤️</h1>
+    <div class="hearts">💖💕💗💓💘</div>
+    <div class="teddies">🧸🧸🧸</div>
+    <div class="question" id="question">Do you lovee me 🧸🤔</div>
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+    <div class="message" id="message">
+        Since the day I met youuu, life has been really good. I stay very essaa khushh khushh with you, and I hope we stay like this together forever. I love youuuu mwahhh
+    </div>
+    <div class="additional-message" id="additionalMessage">
+        And abhii toh itnaa hi kr sktaaa tha maii agliii baarrr aurr kuchh ekdamm acchaa krungaa
+    </div>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const message = document.getElementById('message');
+        const additionalMessage = document.getElementById('additionalMessage');
+
+        // Move No button randomly on hover
+        noBtn.addEventListener('mouseenter', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // On Yes click, hide question/buttons and show messages
+        yesBtn.addEventListener('click', () => {
+            question.style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+            message.style.display = 'block';
+            additionalMessage.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
